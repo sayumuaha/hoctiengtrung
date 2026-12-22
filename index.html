@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hán Ngữ Studio — 汉语学堂</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hán Ngữ" />
+  <meta name="theme-color" content="#C83E37" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C83E37'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='serif' font-size='36' font-weight='700' fill='%23FAF7F2'%3E%E6%B1%89%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">汉</div>
+        <div class="brand-text">
+          <strong>Hán Ngữ Studio</strong>
+          <span>汉语学堂 · 300 từ HSK</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebarNav">
+        <button class="nav-item is-active" data-view="dashboard" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+          </span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-item" data-view="flashcards" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h10M7 14h6"/></svg>
+          </span>
+          <span>Flashcard</span>
+          <span class="nav-badge" id="navDueBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="writing" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+          </span>
+          <span>Tập viết</span>
+        </button>
+        <button class="nav-item" data-view="quiz" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          </span>
+          <span>Luyện tập</span>
+        </button>
+        <button class="nav-item" data-view="pinyin" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </span>
+          <span>Phát âm</span>
+        </button>
+        <button class="nav-item" data-view="dictionary" type="button">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span>Từ điển &amp; Hội thoại</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tone-legend">
+          <div class="tone-legend-title">Màu thanh điệu</div>
+          <div class="tone-legend-row">
+            <span class="tone-chip tone-1">1 ā</span>
+            <span class="tone-chip tone-2">2 á</span>
+            <span class="tone-chip tone-3">3 ǎ</span>
+            <span class="tone-chip tone-4">4 à</span>
+            <span class="tone-chip tone-5">5 a</span>
+          </div>
+        </div>
+        <button class="sidebar-action-btn" id="openSettingsBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Cài đặt &amp; Sao lưu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand-seal" aria-hidden="true">汉</div>
+          <div>
+            <h1 class="page-title" id="pageTitle">Tổng quan</h1>
+            <p class="page-subtitle" id="pageSubtitle">Học tiếng Trung theo cách trực quan &amp; bền vững</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="stat-pill" title="Chuỗi ngày học &amp; Điểm kinh nghiệm">
+            <span class="stat-streak">🔥 <strong id="headerStreak">0</strong></span>
+            <span class="stat-divider"></span>
+            <span class="stat-xp">✦ <strong id="headerXp">0</strong> XP</span>
+          </div>
+
+          <button class="icon-btn" id="toggleToneBtn" type="button" title="Bật/tắt màu thanh điệu" aria-label="Bật/tắt màu thanh điệu">
+            <span class="tone-dot-icon" aria-hidden="true">声</span>
+          </button>
+
+          <button class="icon-btn" id="toggleThemeBtn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button class="icon-btn mobile-only" id="mobileSettingsBtn" type="button" title="Cài đặt &amp; Sao lưu" aria-label="Cài đặt &amp; Sao lưu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <button class="btn btn-primary btn-sm" id="openAddWordBtn" type="button">
+            <span>+ Thêm từ</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-container" id="viewContainer" tabindex="-1"></main>
+    </div>
+
+    <!-- Bottom Tab Bar (Mobile) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Điều hướng di động">
+      <button class="bottom-nav-item is-active" data-view="dashboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Tổng quan</span>
+      </button>
+      <button class="bottom-nav-item" data-view="flashcards" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h10M7 14h6"/></svg>
+        <span>Thẻ</span>
+      </button>
+      <button class="bottom-nav-item" data-view="writing" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+        <span>Viết</span>
+      </button>
+      <button class="bottom-nav-item" data-view="quiz" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span>Quiz</span>
+      </button>
+      <button class="bottom-nav-item" data-view="pinyin" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span>Pinyin</span>
+      </button>
+      <button class="bottom-nav-item" data-view="dictionary" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Từ điển</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Custom Word Modal -->
+  <div class="modal-backdrop" id="addWordModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addWordTitle">
+      <div class="modal-header">
+        <h2 id="addWordTitle">Thêm từ vựng mới</h2>
+        <button class="icon-btn" data-close-modal="addWordModal" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <form id="addWordForm" class="modal-body">
+        <div class="word-preview-box" id="customWordPreview">
+          <div class="hanzi preview-hanzi">汉字</div>
+          <div class="preview-pinyin">hàn zì</div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Chữ Hán *</span>
+            <input type="text" id="cwHanzi" required placeholder="VD: 学习" maxlength="12" />
+          </label>
+          <label class="field">
+            <span>Pinyin (có dấu thanh) *</span>
+            <input type="text" id="cwPinyin" required placeholder="VD: xué xí" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>Âm Hán-Việt</span>
+            <input type="text" id="cwHanViet" placeholder="VD: Học tập" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>Nghĩa tiếng Việt *</span>
+            <input type="text" id="cwMeaning" required placeholder="VD: Học, học tập" maxlength="120" />
+          </label>
+          <label class="field">
+            <span>Từ loại</span>
+            <select id="cwType">
+              <option value="Danh từ">Danh từ</option>
+              <option value="Động từ">Động từ</option>
+              <option value="Tính từ">Tính từ</option>
+              <option value="Phó từ">Phó từ</option>
+              <option value="Cụm từ">Cụm từ</option>
+              <option value="Đại từ">Đại từ</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Chủ đề</span>
+            <select id="cwTopic"></select>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Ví dụ (chữ Hán)</span>
+            <input type="text" id="cwExHanzi" placeholder="VD: 我每天学习中文。" />
+          </label>
+          <label class="field">
+            <span>Ví dụ (Pinyin)</span>
+            <input type="text" id="cwExPinyin" placeholder="VD: Wǒ měitiān xuéxí Zhōngwén." />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Ví dụ (nghĩa tiếng Việt)</span>
+          <input type="text" id="cwExVi" placeholder="VD: Tôi học tiếng Trung mỗi ngày." />
+        </label>
+
+        <label class="field">
+          <span>Mẹo nhớ / Chiết tự</span>
+          <textarea id="cwTip" rows="2" placeholder="VD: Chữ 学 có bộ tử (子) chỉ đứa trẻ ngồi học..."></textarea>
+        </label>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-close-modal="addWordModal" type="button">Hủy</button>
+          <button class="btn btn-primary" type="submit">Lưu từ vựng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h2 id="settingsTitle">Cài đặt &amp; Sao lưu dữ liệu</h2>
+        <button class="icon-btn" data-close-modal="settingsModal" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>Mục tiêu mỗi ngày</strong>
+            <p class="muted-text">Số thẻ từ vựng cần ôn tập mỗi ngày</p>
+          </div>
+          <div class="range-control">
+            <input type="range" id="settingDailyGoal" min="5" max="40" step="5" value="10" />
+            <span id="settingDailyGoalVal">10 từ</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Tốc độ đọc phát âm</strong>
+            <p class="muted-text">Áp dụng cho giọng đọc tiếng Trung (TTS)</p>
+          </div>
+          <div class="range-control">
+            <input type="range" id="settingSpeechRate" min="0.5" max="1.2" step="0.1" value="0.9" />
+            <span id="settingSpeechRateVal">0.9×</span>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Hiệu ứng âm thanh</strong>
+            <p class="muted-text">Âm báo nhẹ khi lật thẻ và trả lời quiz</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="settingSfx" checked />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="pwa-info-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:14.5px;">Cài lên iPhone (PWA &amp; Offline)</strong>
+            <span class="badge" id="pwaOfflineStatus">Đang kiểm tra...</span>
+          </div>
+          <p class="muted-text">Đưa thư mục app lên host HTTPS (vd: Netlify Drop / GitHub Pages), mở bằng <strong>Safari</strong> trên iPhone → <strong>Chia sẻ</strong> → <strong>Thêm vào Màn hình chính</strong> để học toàn màn hình và offline.</p>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="backup-section">
+          <h3>Sao lưu &amp; Khôi phục</h3>
+          <p class="muted-text">Toàn bộ tiến độ, từ tự thêm và cài đặt được lưu tự động trên trình duyệt (localStorage).</p>
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="exportDataBtn" type="button">Xuất file JSON</button>
+            <label class="btn btn-secondary file-btn">
+              <span>Nhập file JSON</span>
+              <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <label class="field" style="margin-top: 12px;">
+            <span>Hoặc dán dữ liệu JSON sao lưu vào đây</span>
+            <textarea id="importJsonText" rows="3" placeholder='{"version":1,...}'></textarea>
+          </label>
+          <div class="btn-row">
+            <button class="btn btn-jade btn-sm" id="importTextBtn" type="button">Khôi phục từ văn bản</button>
+            <button class="btn btn-danger btn-sm" id="resetProgressBtn" type="button">Đặt lại tiến độ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Classic Ordered Scripts (works on file:// and http://) -->
+  <script src="js/vocab-hsk1.js"></script>
+  <script src="js/vocab-hsk2.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/writer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
